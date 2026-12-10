@@ -5,7 +5,7 @@ The hosted page may not load remote images or remote font stylesheets, so this
 script takes the files downloaded into ./share-src/, shrinks them into
 ./share/img and ./share/font, and writes ./share/index.html with every remote
 address swapped for a local one. It also adds the fixed "design preview" strip
-and turns the quote form into a notice, because a hosted preview cannot send.
+and makes the quote form show a notice instead of sending, because a hosted preview cannot send.
 
 Run from the project folder:  python3 -I build-share.py
 Add --html-only to rebuild only index.html after editing ../index.html.
@@ -62,8 +62,6 @@ STRIP_CSS = """
 @media (min-width:600px){.pvbar .w{display:inline}}
 body{padding-bottom:32px}
 .film{height:calc(100vh - 32px);height:calc(100svh - 32px)}
-.form .sent{margin-top:16px;padding:14px 16px;border-radius:8px;background:rgba(143,252,249,.1);border:1px solid rgba(143,252,249,.35);font-size:15px;line-height:1.5;color:#fff}
-.form .sent[hidden]{display:none}
 """
 
 STRIP_HTML = (
@@ -136,23 +134,21 @@ def build_html():
     s, n = re.subn(r"<body>\n", "<body>\n" + STRIP_HTML, s, count=1)
     assert n == 1
 
-    # the quote form cannot send from a hosted preview: show how to reach the shop instead
-    s, n = re.subn(r' action="mailto:info@rodeowerkz\.com" method="post" enctype="text/plain"', "", s)
+    # the quote form cannot send from a hosted preview: check the answers, then show how to reach the shop
+    s, n = re.subn(r' action="mailto:[^"]*" method="post" enctype="text/plain"', "", s)
     assert n == 1, "form tag changed"
     s, n = re.subn(
-        r'<p class="alt">.*?</p>',
-        '<p class="sent" id="sent" role="status" hidden>This is a design preview, so nothing was sent. To get a quote, call '
-        "<b>(945) 251-8681</b>, write to <b>info@rodeowerkz.com</b>, or use the "
-        '<a href="https://rodeowerkz.com/request-a-quote-form/" style="text-decoration:underline">online quote form</a>.</p>\n'
-        '      <p class="alt">Design preview: this form does not send. Phone (945) 251-8681 · info@rodeowerkz.com</p>',
+        r'<p class="alt" id="quote-alt">.*?</p>',
+        '<p class="alt" id="quote-alt">Design preview: this form does not send. Phone (945) 251-8681 · info@rodeowerkz.com</p>',
         s,
         count=1,
         flags=re.S,
     )
     assert n == 1, "form note not found"
     s, n = re.subn(
-        r"var f=new FormData\(form\), lines=\[\];.*?encodeURIComponent\(lines\.join\('\\n'\)\);",
-        "document.getElementById('sent').hidden=false;",
+        r"/\* send:start \*/.*?/\* send:end \*/",
+        "show('This is a design preview, so nothing was sent. To get a quote, call <b>(945) 251-8681</b> or write to "
+        "<b>info@rodeowerkz.com</b>.');",
         s,
         count=1,
         flags=re.S,
