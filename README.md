@@ -2,6 +2,10 @@
 
 One-page website and logo set for Texas Wrap & Tint (Dallas): paint protection film, wraps and window tint.
 
+Live preview: https://www.benweidesign.com/texas-wrap-tint-site/
+
+The live preview is the `share/` copy, served by GitHub Pages from the `gh-pages` branch.
+
 | Path | What it is |
 | --- | --- |
 | `index.html` | The website, one file. Photos load from rodeowerkz.com. |
@@ -26,6 +30,22 @@ python3 -I brand/make-brand.py
 
 ```bash
 python3 -I build-share.py
+```
+
+## Update the live preview
+
+After changing `index.html`, rebuild `share/`, commit, then push both branches:
+
+```bash
+python3 -I build-share.py --html-only
+```
+
+```bash
+git push origin main
+```
+
+```bash
+git subtree push --prefix share origin gh-pages
 ```
 
 ## Still to replace
