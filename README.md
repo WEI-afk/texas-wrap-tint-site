@@ -48,6 +48,15 @@ git push origin main
 git subtree push --prefix share origin gh-pages
 ```
 
+## Quote form
+
+The "Request a Quote" form (`#quote`, in the Contact section) asks for the service, vehicle year, make and model, name, phone, email and optional notes. Where it sends is set by two values near the end of `index.html`, marked `QUOTE FORM SETTINGS`:
+
+- `QUOTE_ENDPOINT`: empty for now. Paste the URL of a form service that takes a POST and answers JSON (Formspree, Getform, Basin, FormSubmit) and the form sends in the page and shows a thank-you note.
+- `QUOTE_EMAIL`: while there is no endpoint, submitting opens the visitor's email app addressed here, with the answers filled in.
+
+The `share/` preview never sends: it checks the answers, then shows the shop's phone and email.
+
 ## Still to replace
 
-Customer reviews, three blog titles, the email address, phone, street address and every rodeowerkz.com link are still the Rodeo Werkz originals.
+Customer reviews, three blog titles, the quote form endpoint (`QUOTE_ENDPOINT`), the email address, phone, street address and every rodeowerkz.com link are still the Rodeo Werkz originals.
