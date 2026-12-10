@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texas Wrap &amp; Tint · Brand Sheet</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Satoshi;src:url(../share-src/font/satoshi-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Satoshi;src:url(../share-src/font/satoshi-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Satoshi;src:url(../share-src/font/satoshi-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+  --ink:#04060e; --panel:#0d0f18; --paper:#f4f2ee; --white:#fff; --text:#d9dee8; --dim:#9aa1b2;
+  --line:rgba(192,196,243,.16); --magenta:#cf03c3; --neon:#fe00c5; --cyan:#8ffcf9; --violet:#420b8b;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.55 Satoshi,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+.label{font-weight:700;font-size:12px;line-height:1.2;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+h2{font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;color:var(--white);margin-top:14px;text-wrap:balance}
+.lede{max-width:58ch;margin-top:16px;color:var(--text)}
+section{padding-top:clamp(56px,8vw,112px);padding-bottom:clamp(56px,8vw,112px);border-top:1px solid var(--line)}
+
+/* cover */
+.cover{border-top:0;min-height:92svh;display:grid;grid-template-rows:auto 1fr auto;padding-top:28px;padding-bottom:28px}
+.cover .top,.cover .bot{display:flex;justify-content:space-between;gap:20px;font-weight:500;font-size:13px;letter-spacing:.04em;color:var(--dim)}
+.cover .mid{display:grid;place-items:center;padding-block:48px}
+.cover .mid img{width:min(100%,900px)}
+.cover .bot span:last-child{text-align:right}
+
+/* idea */
+.idea{display:grid;gap:clamp(28px,5vw,72px);align-items:center}
+@media (min-width:860px){.idea{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.idea figure{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,36px)}
+.idea figure img{width:100%}
+.notes{display:grid;gap:26px;margin-top:34px}
+.notes h3{font-weight:700;font-size:19px;line-height:1.25;color:var(--white)}
+.notes p{margin-top:6px;max-width:52ch}
+.notes li{padding-left:20px;border-left:2px solid var(--magenta)}
+.notes li:nth-child(2){border-color:var(--cyan)}
+.notes li:nth-child(3){border-color:var(--white)}
+
+/* logo set */
+.set{display:grid;gap:16px;margin-top:40px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.tile{grid-column:span 12;border-radius:14px;border:1px solid var(--line);background:var(--panel);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.tile .art{display:grid;place-items:center;padding:clamp(28px,5vw,64px);min-height:220px}
+.tile.light .art{background:var(--paper)}
+.tile.mag .art{background:var(--magenta)}
+.tile .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:14px 18px;border-top:1px solid var(--line);font-size:14px}
+.tile .cap b{font-weight:700;color:var(--white)}
+.tile .cap span{color:var(--dim)}
+.tile .cap a{font-weight:700;color:var(--cyan);text-underline-offset:3px}
+.tile .cap a:hover{color:var(--white)}
+.tile .cap a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+@media (min-width:760px){
+  .tile.w8{grid-column:span 8}.tile.w6{grid-column:span 6}.tile.w4{grid-column:span 4}
+}
+.art .h{width:min(100%,520px)}
+.art .s{width:min(100%,250px)}
+.art .m{width:min(100%,150px)}
+
+/* space and size */
+.two{display:grid;gap:16px;margin-top:40px}
+@media (min-width:860px){.two{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.box{border-radius:14px;border:1px solid var(--line);background:var(--panel);padding:clamp(20px,3vw,36px)}
+.clear{display:grid;place-items:center;min-height:300px}
+.clear .zone{position:relative;width:min(100%,560px);padding:7.66%;border:1px dashed rgba(143,252,249,.6);border-radius:4px}
+.clear .zone::before,.clear .zone::after{content:"x";position:absolute;font-weight:700;font-size:13px;line-height:1;color:var(--cyan)}
+.clear .zone::before{left:0;width:7.66%;top:50%;translate:0 -50%;text-align:center}
+.clear .zone::after{left:50%;top:0;translate:-50% 60%}
+.clear .zone i{position:absolute;inset:7.66%;border:1px solid rgba(255,255,255,.14);pointer-events:none}
+.box h3{font-weight:700;font-size:19px;color:var(--white)}
+.box p{margin-top:8px;max-width:48ch}
+.sizes{display:grid;gap:22px;margin-top:26px}
+.sizes div{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;border-top:1px solid var(--line)}
+.sizes span{font-size:14px;color:var(--dim);text-align:right}
+
+/* colour */
+.cols{display:grid;gap:16px;margin-top:40px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:620px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.cols{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:grid;grid-template-rows:auto 1fr}
+.sw i{display:block;aspect-ratio:4/3}
+.sw div{padding:14px 16px 18px}
+.sw b{display:block;font-weight:700;color:var(--white)}
+.sw code{display:block;margin-top:2px;font:500 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--text)}
+.sw p{margin-top:10px;font-size:14px;line-height:1.45;color:var(--dim)}
+.grad{margin-top:16px;border-radius:14px;border:1px solid var(--line);height:72px;background:linear-gradient(90deg,#420b8b,#cf03c3 55%,#fe00c5)}
+.gradcap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-size:14px;color:var(--dim)}
+.gradcap b{font-weight:700;color:var(--white)}
+
+/* type */
+.type{display:grid;gap:16px;margin-top:40px}
+@media (min-width:860px){.type{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.type .box{display:grid;gap:22px;align-content:start}
+.type .big{font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-.03em;color:var(--white)}
+.type .row{display:flex;gap:26px;flex-wrap:wrap;font-size:22px;color:var(--white)}
+.type .row span:nth-child(1){font-weight:400}.type .row span:nth-child(2){font-weight:500}.type .row span:nth-child(3){font-weight:700}
+.type .wm{width:min(100%,420px)}
+.type .tag{font-weight:700;font-size:15px;letter-spacing:.42em;text-transform:uppercase;color:var(--white)}
+
+/* in use */
+.use{display:grid;gap:16px;margin-top:40px}
+@media (min-width:860px){.use{grid-template-columns:repeat(12,minmax(0,1fr))}.use .shot{grid-column:span 12}.use .glass{grid-column:span 7}.use .icons{grid-column:span 5}}
+.shot{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/8;background:#111 url(../share/img/hero.webp) center/cover}
+.shot::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,14,.78),rgba(4,6,14,.1) 45%,rgba(4,6,14,.6))}
+.shot .bar{position:absolute;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(12px,2.4vw,26px) clamp(14px,3vw,36px)}
+.shot .bar img{height:clamp(24px,3.6vw,46px);width:auto}
+.shot .pill{display:inline-flex;align-items:center;gap:10px;padding:.7em 1.3em;border-radius:999px;background:var(--magenta);color:#fff;font-weight:700;font-size:clamp(11px,1.2vw,15px);letter-spacing:.04em}
+.shot .pill img{height:1.3em}
+.glass{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:300px;display:grid;place-items:center;padding:36px 36px 60px;
+  background:linear-gradient(115deg,#1b2231 0%,#0a0e17 38%,#161d2b 39%,#070a11 100%)}
+.glass img{width:min(78%,420px);opacity:.92}
+.icons{display:grid;align-content:center;gap:26px}
+.icons .r{display:flex;align-items:flex-end;gap:22px}
+.icons figure{display:grid;gap:8px;justify-items:center;font-size:13px;color:var(--dim)}
+.cap2{position:absolute;left:16px;bottom:14px;font-size:13px;color:rgba(255,255,255,.82)}
+
+/* rules */
+.rules{display:grid;gap:16px;margin-top:40px}
+@media (min-width:760px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+.rules svg{width:22px;height:22px;margin-top:2px}
+.rules b{font-weight:700;color:var(--white)}
+
+/* files */
+.files{margin-top:36px;border-top:1px solid var(--line)}
+.files li{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.files b{font-weight:700;color:var(--white)}
+.files span{color:var(--dim)}
+.files div:last-child{display:flex;gap:16px;align-items:center}
+.files a{font-weight:700;color:var(--cyan);text-underline-offset:3px}
+.files a:hover{color:var(--white)}
+.files a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:2px}
+@media (max-width:560px){.files li{grid-template-columns:1fr}}
+footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<header class="wrap cover">
+  <div class="top"><span>Brand sheet</span><span>Version 1 · December 2026</span></div>
+  <div class="mid"><h1><img src="logo-horizontal.svg" width="796" height="144" alt="Texas Wrap &amp; Tint"></h1></div>
+  <div class="bot"><span>Dallas, Texas</span><span>Paint protection film · Wraps · Window tint</span></div>
+</header>
+
+<main>
+<section><div class="wrap idea">
+  <figure><img src="construction.svg" width="420" height="450" alt="The star with its cut line drawn through it at 18 degrees off vertical"></figure>
+  <div>
+    <span class="label">The idea</span>
+    <h2>One star, two films, one cut.</h2>
+    <ul class="notes">
+      <li><h3>A lone star for Texas</h3><p>The plain five-point star, with the same proportions as the one on the state flag. Nothing added to it.</p></li>
+      <li><h3>Two films for the two trades</h3><p>The star is laid in two pieces of film that meet along one seam. Magenta is the wrap. Cyan is the tint, shading darker toward the bottom the way a tint strip does.</p></li>
+      <li><h3>One cut angle everywhere</h3><p>The seam leans 18 degrees off vertical, which is the angle of the star's own edge. Every open stroke end in TEXAS is trimmed at that same angle, like vinyl off a plotter.</p></li>
+    </ul>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Logo set</span>
+  <h2>Three shapes, each on dark, on light and in one colour.</h2>
+  <p class="lede">The horizontal logo is the default. Use the stacked one where the space is square, and the star alone where it is small.</p>
+  <div class="set">
+    <div class="tile w8"><div class="art"><img class="h" src="logo-horizontal.svg" width="796" height="144" alt="Horizontal logo on dark"></div>
+      <div class="cap"><b>Horizontal, on dark</b><span>The default</span></div></div>
+    <div class="tile w4"><div class="art"><img class="m" src="star.svg" width="100" height="100" alt="The star alone"></div>
+      <div class="cap"><b>Star</b><span>Small sizes, patterns, the menu button</span></div></div>
+    <div class="tile w8 light"><div class="art"><img class="h" src="logo-horizontal-on-light.svg" width="796" height="144" alt="Horizontal logo on light"></div>
+      <div class="cap"><b>Horizontal, on light</b><span>Cyan turns violet so it stays visible</span></div></div>
+    <div class="tile w4 light"><div class="art"><img class="m" src="star-on-light.svg" width="100" height="100" alt="The star on light"></div>
+      <div class="cap"><b>Star, on light</b><span>Invoices, paper, white vehicles</span></div></div>
+    <div class="tile w6"><div class="art"><img class="s" src="logo-stacked.svg" width="615" height="488" alt="Stacked logo on dark"></div>
+      <div class="cap"><b>Stacked</b><span>Social avatars, shirts, square signs</span></div></div>
+    <div class="tile w6 light"><div class="art"><img class="s" src="logo-stacked-on-light.svg" width="615" height="488" alt="Stacked logo on light"></div>
+      <div class="cap"><b>Stacked, on light</b><span>Print</span></div></div>
+    <div class="tile w6 mag"><div class="art"><img class="h" src="logo-horizontal-white.svg" width="796" height="144" alt="One-colour white logo"></div>
+      <div class="cap"><b>One colour, white</b><span>Cut vinyl, glass, photos, colour grounds</span></div></div>
+    <div class="tile w6 light"><div class="art"><img class="h" src="logo-horizontal-black.svg" width="796" height="144" alt="One-colour black logo"></div>
+      <div class="cap"><b>One colour, black</b><span>Stamps, receipts, single-ink print</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Space and size</span>
+  <h2>Give it room, and switch to the star when it gets small.</h2>
+  <div class="two">
+    <div class="box clear"><div class="zone"><i></i><img src="logo-horizontal.svg" width="796" height="144" alt="Logo with its clear space marked"></div></div>
+    <div class="box">
+      <h3>Clear space</h3>
+      <p>Keep a margin of x on every side, where x is half the height of the logo. Nothing else goes inside it: no text, no edge of a photo, no other logo.</p>
+      <div class="sizes">
+        <div><img src="logo-horizontal.svg" width="160" height="27" alt=""><span>Horizontal: 160 px or 40 mm wide at the smallest</span></div>
+        <div><img src="logo-stacked.svg" width="72" height="62" alt=""><span>Stacked: 72 px or 20 mm wide at the smallest</span></div>
+        <div><img src="star.svg" width="16" height="16" alt=""><span>Star: 16 px or 5 mm at the smallest</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Colour</span>
+  <h2>Dark ground, two film colours, white for words.</h2>
+  <p class="lede">The page stays near-black so the two films read as light on a car in a dark bay. Magenta leads; cyan is the accent.</p>
+  <div class="cols">
+    <div class="sw"><i style="background:#04060e;border-bottom:1px solid var(--line)"></i><div><b>Ink</b><code>#04060E</code><p>The ground for the website, signs and vehicles.</p></div></div>
+    <div class="sw"><i style="background:#cf03c3"></i><div><b>Wrap Magenta</b><code>#CF03C3</code><p>Buttons and the main accent. White text on it reads at 4.7:1.</p></div></div>
+    <div class="sw"><i style="background:#8ffcf9"></i><div><b>Tint Cyan</b><code>#8FFCF9</code><p>Labels, links and edges on dark. Never on white.</p></div></div>
+    <div class="sw"><i style="background:#fe00c5"></i><div><b>Neon</b><code>#FE00C5</code><p>Icons and glows only. Too light to sit under white text.</p></div></div>
+    <div class="sw"><i style="background:#420b8b"></i><div><b>Deep Violet</b><code>#420B8B</code><p>The dark end of the gradient, and the second film on light grounds.</p></div></div>
+    <div class="sw"><i style="background:#fff"></i><div><b>White</b><code>#FFFFFF</code><p>The wordmark and headings on dark.</p></div></div>
+  </div>
+  <div class="grad" role="img" aria-label="Gradient from deep violet through magenta to neon"></div>
+  <div class="gradcap"><span>#420B8B</span><b>The wrap gradient, used on the larger film</b><span>#FE00C5</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Type</span>
+  <h2>A drawn wordmark, and Satoshi for everything else.</h2>
+  <div class="type">
+    <div class="box">
+      <img class="wm" src="logo-horizontal.svg" width="796" height="144" alt="">
+      <div><h3>TEXAS is drawn, not typed</h3><p>The five letters were drawn for this logo and exist only as shapes. Do not set other words to look like them; use the logo files.</p></div>
+      <div><p class="tag">Wrap &amp; Tint</p><p>The second line is Satoshi Bold in capitals, spaced out until it runs the full width of TEXAS.</p></div>
+    </div>
+    <div class="box">
+      <p class="big">Protect it. Wrap it. Tint it.</p>
+      <div class="row"><span>Regular</span><span>Medium</span><span>Bold</span></div>
+      <div><h3>Satoshi</h3><p>Headlines in Bold with tight spacing, body text in Regular, small labels in Bold capitals with wide spacing. It is free for commercial use from Fontshare.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">In use</span>
+  <h2>On the website, on glass and as an icon.</h2>
+  <div class="use">
+    <div class="shot" role="img" aria-label="The logo in the website's top bar over a photo of a car in the shop">
+      <div class="bar"><img src="logo-horizontal.svg" width="796" height="144" alt=""><span class="pill">MENU <img src="star-white.svg" width="100" height="100" alt=""></span></div>
+      <span class="cap2">Website top bar</span>
+    </div>
+    <div class="glass" role="img" aria-label="The one-colour white logo as cut vinyl on dark glass"><img src="logo-stacked-white.svg" width="615" height="488" alt=""><span class="cap2">One-colour cut vinyl on tinted glass</span></div>
+    <div class="box icons">
+      <div><h3>App and browser icon</h3><p>The star on an Ink tile with rounded corners.</p></div>
+      <div class="r">
+        <figure><img src="icon.svg" width="96" height="96" alt="">96</figure>
+        <figure><img src="icon.svg" width="48" height="48" alt="">48</figure>
+        <figure><img src="icon.svg" width="32" height="32" alt="">32</figure>
+        <figure><img src="icon.svg" width="16" height="16" alt="">16</figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Rules</span>
+  <h2>Four things to leave alone.</h2>
+  <ul class="rules">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#fe00c5" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><p><b>Do not recolour the two films.</b> Magenta is always the larger piece on the left, cyan the smaller on the right.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#fe00c5" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><p><b>Do not stretch, slant or rotate it.</b> The 18 degree cut only works when the star stands upright.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#fe00c5" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><p><b>Do not put the colour logo on a busy photo.</b> Use the one-colour white logo there, or darken the photo behind it first.</p></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="#fe00c5" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><p><b>Do not add glows, outlines or shadows.</b> The logo is flat shapes so it can be cut from vinyl as it is.</p></li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">Files</span>
+  <h2>Everything is in this folder.</h2>
+  <p class="lede">SVG files scale to any size and are the ones to send to a printer or a plotter. PNG files have a clear background and are for places that will not take SVG.</p>
+  <ul class="files">
+    <li><div><b>Horizontal, on dark</b> <span>· white words</span></div><div><a href="logo-horizontal.svg">SVG</a><a href="png/logo-horizontal-2000.png">PNG</a></div></li>
+    <li><div><b>Horizontal, on light</b> <span>· black words</span></div><div><a href="logo-horizontal-on-light.svg">SVG</a><a href="png/logo-horizontal-on-light-2000.png">PNG</a></div></li>
+    <li><div><b>Horizontal, one colour</b></div><div><a href="logo-horizontal-white.svg">White SVG</a><a href="logo-horizontal-black.svg">Black SVG</a><a href="png/logo-horizontal-white-2000.png">White PNG</a><a href="png/logo-horizontal-black-2000.png">Black PNG</a></div></li>
+    <li><div><b>Stacked</b></div><div><a href="logo-stacked.svg">Dark SVG</a><a href="logo-stacked-on-light.svg">Light SVG</a><a href="logo-stacked-white.svg">White SVG</a><a href="logo-stacked-black.svg">Black SVG</a><a href="png/logo-stacked-1600.png">PNG</a></div></li>
+    <li><div><b>Star</b></div><div><a href="star.svg">Dark SVG</a><a href="star-on-light.svg">Light SVG</a><a href="star-white.svg">White SVG</a><a href="star-black.svg">Black SVG</a><a href="png/star-1024.png">PNG</a></div></li>
+    <li><div><b>Icon tile</b> <span>· browser tab, phone home screen, social avatar</span></div><div><a href="icon.svg">SVG</a><a href="png/icon-512.png">512</a><a href="png/icon-180.png">180</a><a href="png/icon-32.png">32</a></div></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Texas Wrap &amp; Tint brand sheet, version 1. The logo files are drawn by <code>make-brand.py</code> in this folder; change a number there and run it to re-cut every file.</div></footer>
+</body>
+</html>
