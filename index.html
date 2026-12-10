@@ -451,6 +451,74 @@ details .a a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 }
 @media (prefers-reduced-motion:reduce){.pn,.pn.on,.pn img{transition:none}.stage.shine .gloss{animation:none}.hs .dot::after{animation:none}.hcard,.hs .ln{transition:none}.film.auto .tabs button[aria-selected="true"]::after{animation:none}}
 
+/* ---------- design polish (Dec 2026): one type scale, one spacing rhythm, one set of card and button styles ---------- */
+:root{--dim:rgba(217,222,232,.7);--r:20px;--sec:120px;--glow:0 10px 30px -8px rgba(254,0,197,.55)}
+h1,h2,h3,.lede{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:var(--accent);color:#fff}
+
+/* eyebrows: every section opens the same way, in the tint color */
+.svc .hd .label,.work .hd .label,.rev .hd .label,.contact>.label,.film .hd .label,.trust .label,.faq .label,.blog .label{color:var(--tint);letter-spacing:.1em}
+.partners .label{color:var(--dim);letter-spacing:.1em}
+
+/* headings: two sizes, one weight, one tracking */
+.h2,.h2b,.trust h2,.faq h2,.blog h2{font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.two .a{color:rgba(217,222,232,.5)}
+@media (min-width:810px){
+  .h2,.h2b{font-size:clamp(40px,3.9vw,56px)}
+  .trust h2{font-size:clamp(30px,2.9vw,42px)}
+  .hero h1{font-size:clamp(36px,4.3vw,64px);line-height:1.04;letter-spacing:-.035em;max-width:16ch}
+}
+
+/* buttons: one height, a neon lift on hover */
+.pill.fill,.pill.line{height:48px}
+.pill.fill{padding:0 24px;font-size:13px;box-shadow:0 0 0 0 rgba(254,0,197,0);transition:background-color .2s,box-shadow .25s,transform .2s}
+.pill.fill:hover{box-shadow:var(--glow);transform:translateY(-1px)}
+.pill.fill.big{height:54px;padding:0 30px;font-size:14px}
+.pill.line{background:rgba(255,255,255,.03);border-color:var(--line2)}
+
+/* cards: one radius, one border, one hover */
+.wcard,.rcard,details,.posts a{border-radius:var(--r)}
+.wcard{border-color:var(--line2);transition:border-color .25s,transform .25s}
+.wcard:hover{border-color:rgba(254,0,197,.6);transform:translateY(-4px)}
+.wcard .bt>.label{display:none}
+.rcard{align-self:stretch}
+.rcard .wc{margin-top:auto;padding-top:24px}
+.rcard blockquote{color:rgba(255,255,255,.72)}
+.scard:hover{border-color:rgba(254,0,197,.55)}
+
+/* body copy: a touch larger and easier to read */
+.scard p{font-size:14.5px;line-height:1.45}
+.makes.pts li{font-size:16px}
+.rate{font-size:14px}
+.whyp{font-size:17px}
+
+/* desktop: one section rhythm and one 1140px column */
+@media (min-width:810px){
+  .trust,.svc,.work,.rev{padding-top:var(--sec);padding-bottom:var(--sec)}
+  .contact{padding-top:var(--sec);padding-bottom:var(--sec)}
+  .faq{padding-top:var(--sec);padding-bottom:72px}
+  .blog{padding-bottom:var(--sec)}
+  .contact>*:not(.bg):not(.shade){max-width:1140px;margin-inline:auto}
+  .contact .cols{gap:72px}
+  .work .hd{text-align:left;display:grid;grid-template-columns:1fr 1fr;column-gap:50px;align-items:end}
+  .work .hd .label{grid-column:1/-1}
+  .work .hd .lede{margin:0;max-width:none;justify-self:end;color:var(--dim);font-size:17px}
+  .makes.pts{margin-top:80px}
+  .partners{margin-top:88px}
+  .foot{padding:0 24px 24px}
+  .foot .box{max-width:1240px;margin-inline:auto;padding:56px 50px 32px}
+}
+
+/* footer socials: all equal, fill on hover */
+.foot .soc a{border-color:var(--line2)}
+.foot .soc a:first-child{background:none;border-color:var(--line2)}
+.foot .soc a:hover{background:var(--accent);border-color:transparent}
+
+/* thin neon rule between big sections */
+.svc::before,.rev::before{content:"";position:absolute;top:0;left:50%;width:min(1140px,calc(100% - 2 * var(--pad)));height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(254,0,197,.35),transparent);z-index:1}
+.rev{position:relative}
+
 /* ---------- entrances ---------- */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms)}
 .js .rv.in{opacity:1;transform:none}
