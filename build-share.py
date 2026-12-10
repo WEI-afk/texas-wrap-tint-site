@@ -72,7 +72,11 @@ STRIP_HTML = (
 )
 
 # the logo files the page uses, copied as they are from ./brand/
-BRAND = ("logo-horizontal.svg", "star.svg", "icon.svg", "png/icon-180.png")
+BRAND = ("logo-horizontal.svg", "star.svg", "icon.svg", "png/icon-32.png", "png/icon-180.png", "png/icon-512.png", "png/share-1200x630.png")
+
+# the real domain is not chosen yet: index.html uses SITE_URL, the preview uses its own address
+SITE_URL = "https://www.example.com/"
+PREVIEW_URL = "https://www.benweidesign.com/texas-wrap-tint-site/"
 
 SEARCH = (
     '<meta name="claude:search" content="A design preview of a one-page website for an auto protection and '
@@ -120,6 +124,10 @@ def build_html():
     left = sorted(set(re.findall(r'(?:src|href)="(https?://[^"]+\.(?:png|jpe?g|webp|svg|gif|woff2?))"', s)))
     if left:
         sys.exit("remote files still referenced: %s" % left)
+
+    # absolute addresses for link previews and structured data point at the hosted preview
+    assert SITE_URL in s, "SITE_URL placeholder not found"
+    s = s.replace(SITE_URL, PREVIEW_URL)
 
     # local font, no remote stylesheet
     s = re.sub(r'<link rel="preconnect"[^>]*>\n', "", s)

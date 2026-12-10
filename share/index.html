@@ -7,8 +7,58 @@
 <meta name="claude:search" content="A design preview of a one-page website for an auto protection and restyling shop: paint protection film, vinyl wraps, window tint and ceramic coating. Visitors scroll a dark page, pick a film package to see which panels of a car it covers, hover hotspots on the car, and browse services with starting prices, a gallery, reviews, questions and blog links. It is marked as a preview, not the official site.">
 <meta name="description" content="Texas Wrap &amp; Tint offers Premium Paint Protection Film (PPF), ceramic coatings, window tinting, and custom 3M fleet wrap installed by Certified XPEL specialists in Dallas, TX.">
 <meta name="theme-color" content="#04060e">
+<!-- Placeholder: example.com stands for the real domain until it is chosen (see SITE_URL in build-share.py). -->
+<link rel="canonical" href="https://www.benweidesign.com/texas-wrap-tint-site/">
 <link rel="icon" href="brand/icon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/png/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="brand/png/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Texas Wrap &amp; Tint">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://www.benweidesign.com/texas-wrap-tint-site/">
+<meta property="og:title" content="Texas Wrap &amp; Tint · Paint Protection, Wraps and Window Tint in Dallas">
+<meta property="og:description" content="XPEL-certified paint protection film, ceramic coatings, window tint and custom vinyl and fleet wraps in Dallas, TX. Get a free quote.">
+<meta property="og:image" content="https://www.benweidesign.com/texas-wrap-tint-site/brand/png/share-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Texas Wrap &amp; Tint logo: a magenta and cyan star beside the word Texas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Texas Wrap &amp; Tint · Paint Protection, Wraps and Window Tint in Dallas">
+<meta name="twitter:description" content="XPEL-certified paint protection film, ceramic coatings, window tint and custom vinyl and fleet wraps in Dallas, TX. Get a free quote.">
+<meta name="twitter:image" content="https://www.benweidesign.com/texas-wrap-tint-site/brand/png/share-1200x630.png">
+<meta name="twitter:image:alt" content="Texas Wrap &amp; Tint logo: a magenta and cyan star beside the word Texas">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutomotiveBusiness",
+  "@id": "https://www.benweidesign.com/texas-wrap-tint-site/#business",
+  "name": "Texas Wrap & Tint",
+  "url": "https://www.benweidesign.com/texas-wrap-tint-site/",
+  "logo": "https://www.benweidesign.com/texas-wrap-tint-site/brand/png/icon-512.png",
+  "image": "https://www.benweidesign.com/texas-wrap-tint-site/brand/png/share-1200x630.png",
+  "description": "XPEL-certified installers of paint protection film (PPF), color PPF, ceramic window tint, ceramic coatings, vinyl wraps and commercial fleet wraps in Dallas, TX.",
+  "telephone": "+1-945-251-8681",
+  "email": "info@rodeowerkz.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "17817 Davenport Rd Suite 315",
+    "addressLocality": "Dallas",
+    "addressRegion": "TX",
+    "postalCode": "75252",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "Dallas"},
+    {"@type": "AdministrativeArea", "name": "Dallas–Fort Worth Metroplex"}
+  ],
+  "knowsAbout": ["Paint protection film", "Color PPF", "Window tinting", "Ceramic coating", "Vinyl wraps", "Commercial fleet wraps"],
+  "sameAs": [
+    "https://www.instagram.com/rodeo_werkz/",
+    "https://www.facebook.com/share/1DAeizHkQe/",
+    "https://www.tiktok.com/@rodeowerkz"
+  ]
+}
+</script>
 <style>
 @font-face{font-family:Satoshi;src:url(font/satoshi-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:Satoshi;src:url(font/satoshi-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -88,7 +138,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero .sub b{font-weight:700;color:#fff}
 .hero .lede{max-width:359px}
 .hero .cta{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
-.hero .cta .pill{width:100%}
+.hero .cta .pill{width:100%;max-width:359px}
 .tel{display:inline-flex;align-items:center;gap:14px;height:48px;white-space:nowrap;font-family:Satoshi,system-ui,sans-serif;font-weight:600;font-size:14px;letter-spacing:-.03em}
 .tel svg{width:20px;height:20px;color:var(--accent)}
 .hero::after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:1px;background:rgba(255,255,255,.25)}
@@ -113,7 +163,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .trust h2{font-weight:700;font-size:clamp(24px,2.5vw,32px);line-height:1.2;letter-spacing:-.02em}
 .whyp{margin-top:24px;max-width:780px;font-size:16px;line-height:1.55;color:var(--dim)}
 .whyp a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
-.makes.pts li{height:auto;display:block;padding:34px var(--pad);border-right:0;font-family:inherit;font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;text-align:left;line-height:1.55;color:var(--dim)}
+.makes.pts li{height:auto;display:block;place-items:normal;padding:34px var(--pad);border-right:0;font-family:inherit;font-weight:400;font-size:15px;letter-spacing:0;text-transform:none;text-align:left;line-height:1.55;color:var(--dim)}
 .makes.pts{grid-template-columns:1fr}
 .makes.pts h3{font-size:20px;font-weight:700;letter-spacing:-.01em;color:#fff;margin-bottom:10px}
 .makes{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--cell)}
@@ -458,6 +508,8 @@ details .a a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 80ms)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.marq ul{animation:none}}
+/* phones and tablets: tighter gaps where two section paddings meet */
+@media (max-width:809px){.work{padding-bottom:56px}.rev{padding:64px 0 72px}.contact{padding-bottom:64px}.faq{padding-top:56px}}
 
 /* ---------- shared copy only: the design-preview strip ---------- */
 .pvbar{position:fixed;inset:auto 0 0 0;z-index:80;height:32px;display:flex;align-items:center;justify-content:center;padding:0 12px;background:#fff;color:#04060e;font:700 12px/1 Satoshi,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap}
@@ -574,7 +626,7 @@ body{padding-bottom:32px}
   <div class="hd"><div class="contain">
     <div>
       <span class="label rv" style="display:block;margin-bottom:14px;color:var(--tint)">Automotive Protection Experts</span>
-      <h2 class="two rv" style="--i:1"><span class="a">Why Chose Texas Wrap &amp; Tint as your preferred</span><br>Paint Protection Film Installer?</h2>
+      <h2 class="two rv" style="--i:1"><span class="a">Why Choose Texas Wrap &amp; Tint as your preferred</span><br>Paint Protection Film Installer?</h2>
     </div>
     <a class="pill line rv" style="--i:2" href="https://rodeowerkz.com/gallery/">See Our Work<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </div></div>
@@ -677,7 +729,7 @@ body{padding-bottom:32px}
       <input id="f-car" name="Vehicle" placeholder="Make, model, and year" autocomplete="off">
       <label class="q" for="f-svc">Service</label>
       <select id="f-svc" name="Service" required>
-        <option value="" selected disabled>PPF, Vinyl Wraps, Tint, Ceramic Coating</option>
+        <option value="" selected disabled>Choose a service</option>
         <option>PPF</option><option>Vinyl Wraps &amp; Color PPF</option><option>Commercial Vehicle Wrap</option><option>Window Tinting</option><option>Ceramic Coating &amp; Detail</option>
       </select>
       <span class="q">Contact</span>

@@ -29,8 +29,16 @@ python3 -I brand/make-brand.py
 ```
 
 ```bash
+python3 -I brand/make-share-image.py
+```
+
+```bash
 python3 -I build-share.py
 ```
+
+`make-share-image.py` draws `brand/png/share-1200x630.png`, the picture shown when the page is shared as a link.
+
+`index.html` uses `https://www.example.com/` as a stand-in for the real domain in its canonical link, share tags and structured data. Once the domain is chosen, replace it in `index.html` and set `SITE_URL` in `build-share.py` to match.
 
 ## Update the live preview
 
