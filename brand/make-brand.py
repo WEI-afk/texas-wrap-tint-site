@@ -4,9 +4,11 @@
 Everything is built from numbers in this file, so the mark and the wordmark can
 be re-cut by changing a value and running:   python3 -I brand/make-brand.py
 
-The idea: a lone star with film being laid across it. One cut angle runs through
-the whole identity, 18 degrees off vertical, which is the angle of a star's own
-edge. The film edge on the star and every open stroke end in TEXAS use it.
+The idea: a lone star laid in three pieces of film, one for each trade. White
+is the clear paint protection film, magenta is the wrap, cyan is the tint. Each
+piece runs along the star's own edge as a band, they meet on one upright seam,
+and a violet disc sits behind. The open stroke ends in TEXAS are trimmed at 18
+degrees off vertical, which is the angle of a star's edge.
 """
 import math
 import os
@@ -61,43 +63,121 @@ def d(poly, dx=0.0, dy=0.0, s=1.0):
 
 
 # ---------------------------------------------------------------- the mark
-# drawn in a 100 x 100 box
-STAR = star(50, 54.775, 50)
-NX, NY = math.cos(CUT), math.sin(CUT)           # normal of the film edge, pointing right
-EDGE = NX * 56 + NY * 54.775                    # where the film edge sits
+# drawn in a 100 x 100 box, cut to the plain five-point star
+CX, CY = 50, 54.775
+STAR = star(CX, CY, 50)
+TIP = [STAR[i] for i in (0, 2, 4, 6, 8)]        # top, right, lower right, lower left, left
+WAIST = [STAR[i] for i in (1, 3, 5, 7, 9)]      # the inner corner after each tip, going clockwise
+BAND = 8.5                                      # how thick a film runs along the star's edge
+GAP = 4.0                                       # the ground left showing between pieces
+DISC = (50, 56.5, 38.0)                         # centre x, centre y and radius of the disc behind
+BOLT = math.radians(36)                         # the lower left arm's own axis, off vertical
+BOLT_AT = 19.6                                  # how far down that axis the bolt's step sits
+FIN = 6.0                                       # the small fin where the wrap film meets the seam
 
 
-GAP = 3.0                                       # the sliver of ground between the two films
+def moved(p, q, t, toward):
+    """The line p-q moved sideways by t, to the side the point `toward` lies on."""
+    ux, uy = q[0] - p[0], q[1] - p[1]
+    n = math.hypot(ux, uy)
+    nx, ny = -uy / n, ux / n
+    if (toward[0] - p[0]) * nx + (toward[1] - p[1]) * ny < 0:
+        nx, ny = -nx, -ny
+    return (p[0] + nx * t, p[1] + ny * t), (q[0] + nx * t, q[1] + ny * t)
 
 
 def mark_parts():
-    film = clip(STAR, NX, NY, EDGE - GAP / 2)    # the wrap film
-    other = clip(STAR, -NX, -NY, -(EDGE + GAP / 2))   # the tint film
-    return film, other
+    """The three films as polygons: (clear, wrap, tint)."""
+    mid = (CX, CY)
+    xl, xr = CX - GAP / 2, CX + GAP / 2          # the two sides of the upright seam
+    top = TIP[4][1]                              # the level of the two side points
+    bar = top + BAND
+
+    def upright(x):
+        return (x, 0), (x, 100)
+
+    def level(y):
+        return (0, y), (100, y)
+
+    ax = (-math.sin(BOLT), math.cos(BOLT))       # down the bolt axis, toward the lower left point
+
+    # clear film: the top arm, with a tail that drops into the star on the right of the seam
+    tail = (xr, bar)
+    cut = (tail, (tail[0] - ax[0], tail[1] - ax[1]))
+    base = top - GAP
+    clear = [TIP[0], meet(*cut, TIP[0], WAIST[0]), tail, (xr, base), (xl, base - GAP / math.tan(BOLT)),
+             (xl, base), meet(*level(base), TIP[0], WAIST[4])]
+
+    # wrap film: in from the left point, down the diagonal, and out through the lower left point as a bolt
+    inner = moved(TIP[4], WAIST[3], BAND, mid)
+    step = (CX + ax[0] * BOLT_AT, CY + ax[1] * BOLT_AT)
+    barb = meet(step, (step[0] - math.cos(math.radians(18)), step[1] + math.sin(math.radians(18))), WAIST[3], TIP[3])
+    wrap = [TIP[4], (xl, top), (xl, bar + FIN / math.tan(BOLT)), (xl - FIN, bar), meet(*inner, *level(bar)),
+            meet(*inner, *upright(xl)), meet(*upright(xl), WAIST[2], TIP[3]), TIP[3], step, barb, WAIST[3]]
+
+    # tint film: in from the right point to the waist, down to the lower right point and back up the inside
+    shift = GAP / math.cos(BOLT)
+    cut2 = ((cut[0][0] + shift, cut[0][1]), (cut[1][0] + shift, cut[1][1]))
+    d1 = moved(TIP[1], WAIST[1], BAND, mid)
+    d2 = moved(WAIST[1], TIP[2], BAND, mid)
+    d3 = moved(TIP[2], WAIST[2], BAND, mid)
+    tint = [meet(*cut2, *level(top)), TIP[1], WAIST[1], TIP[2], meet(*upright(xr), TIP[2], WAIST[2]),
+            meet(*upright(xr), *d3), meet(*d3, *d2), meet(*d2, *d1), meet(*d1, *level(bar)), meet(*cut2, *level(bar))]
+    return clear, wrap, tint
+
+
+def disc_parts():
+    """The disc shows only between the arms, held off the star by the same gap.
+    Returns one (corner, arc start, arc end) per opening, and the radius."""
+    ox, oy, r = DISC
+    out = []
+    for k in range(5):
+        beyond = (2 * WAIST[k][0] - CX, 2 * WAIST[k][1] - CY)
+        ea = moved(TIP[k], WAIST[k], GAP, beyond)
+        eb = moved(WAIST[k], TIP[(k + 1) % 5], GAP, beyond)
+        corner = meet(*ea, *eb)
+        ends = []
+        for frm, to in ((ea[1], ea[0]), (eb[0], eb[1])):      # each edge, run from the waist out to its tip
+            ux, uy = to[0] - frm[0], to[1] - frm[1]
+            n = math.hypot(ux, uy)
+            ux, uy = ux / n, uy / n
+            fx, fy = corner[0] - ox, corner[1] - oy
+            h = fx * ux + fy * uy
+            t = -h + math.sqrt(h * h - (fx * fx + fy * fy - r * r))
+            ends.append((corner[0] + ux * t, corner[1] + uy * t))
+        out.append((corner, ends[0], ends[1]))
+    return out, r
+
+
+def disc_d(dx=0.0, dy=0.0, s=1.0):
+    parts, r = disc_parts()
+    return "".join("M%.2f %.2fL%.2f %.2fA%.2f %.2f 0 0 1 %.2f %.2fZ"
+                   % (dx + c[0] * s, dy + c[1] * s, dx + a[0] * s, dy + a[1] * s, r * s, r * s, dx + b[0] * s, dy + b[1] * s)
+                   for c, a, b in parts)
 
 
 def mark(dx=0.0, dy=0.0, s=1.0, mode="color", gid="g"):
     """mode: color (for dark grounds), color-light (for light grounds), white, black.
-    white and black are true one-colour cuts: two solid pieces, kept apart by a wider gap."""
+    white and black are true one-colour cuts: the three films alone, without the disc."""
+    clear, wrap, tint = mark_parts()
     if mode in ("white", "black"):
-        wide = 5.0
-        film = clip(STAR, NX, NY, EDGE - wide / 2)
-        other = clip(STAR, -NX, -NY, -(EDGE + wide / 2))
-        return '<path fill="%s" d="%s"/>' % (WHITE if mode == "white" else INK, d(film, dx, dy, s) + d(other, dx, dy, s))
-    film, other = mark_parts()
+        return '<path fill="%s" d="%s"/>' % (WHITE if mode == "white" else INK,
+                                             d(clear, dx, dy, s) + d(wrap, dx, dy, s) + d(tint, dx, dy, s))
 
     def grad(i, x1, y1, x2, y2, stops):
         return ('<linearGradient id="%s%d" gradientUnits="userSpaceOnUse" x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f">%s</linearGradient>'
                 % (gid, i, dx + x1 * s, dy + y1 * s, dx + x2 * s, dy + y2 * s,
                    "".join('<stop offset="%s" stop-color="%s"/>' % st for st in stops)))
 
-    g1 = grad(1, 8, 92, 62, 14, (("0", VIOLET), (".55", MAGENTA), ("1", NEON)))
+    g1 = grad(1, 22, 96, 42, 4, (("0", MAGENTA), (".45", MAGENTA), ("1", NEON)))     # the wrap film: magenta, warming toward the top
     if mode == "color":      # the tint film: clear cyan, shading down like a tint strip
         g2 = grad(2, 70, 40, 80, 96, (("0", CYAN), ("1", CYAN_DEEP)))
-    else:                    # on a light ground cyan would vanish, so the second film goes violet
+        top_fill, disc = WHITE, '<path fill="%s" d="%s"/>' % (VIOLET, disc_d(dx, dy, s))
+    else:                    # on a light ground white and cyan would vanish: the clear film goes ink, the tint film violet
         g2 = grad(2, 70, 40, 80, 96, (("0", VIOLET), ("1", "#2a0660")))
-    return ('<defs>%s%s</defs><path fill="url(#%s1)" d="%s"/><path fill="url(#%s2)" d="%s"/>'
-            % (g1, g2, gid, d(film, dx, dy, s), gid, d(other, dx, dy, s)))
+        top_fill, disc = INK, '<path fill="%s" fill-opacity=".16" d="%s"/>' % (VIOLET, disc_d(dx, dy, s))
+    return ('<defs>%s%s</defs>%s<path fill="%s" d="%s"/><path fill="url(#%s1)" d="%s"/><path fill="url(#%s2)" d="%s"/>'
+            % (g1, g2, disc, top_fill, d(clear, dx, dy, s), gid, d(wrap, dx, dy, s), gid, d(tint, dx, dy, s)))
 
 
 # ---------------------------------------------------------------- TEXAS
@@ -253,35 +333,29 @@ def app_icon():
 
 
 def construction():
-    """How the star is cut: one line, 18 degrees off vertical, parallel to the star's own edge."""
-    film, other = mark_parts()
-    ox, oy, sc = 60, 30, 3.0
-    def P(x, y):
+    """How the star is built: the plain star, the disc behind, the upright seam and the bolt axis."""
+    clear, wrap, tint = mark_parts()
+    ox, oy, sc = 60, 62, 3.0
+
+    def at(x, y):
         return ox + x * sc, oy + y * sc
-    # the cut line, run past the star
-    px, py = 56, 54.775
-    ux, uy = math.sin(CUT), -math.cos(CUT)
-    a, b = P(px + ux * 62, py + uy * 62), P(px - ux * 80, py - uy * 80)
-    foot = b
-    vtop = (foot[0], foot[1] - 92)
-    r = 64
-    arc_end = (foot[0] + r * math.sin(CUT), foot[1] - r * math.cos(CUT))
-    # the star edge the cut is parallel to: top point to lower-left point
-    e1, e2 = P(*STAR[0]), P(*STAR[6])
+
     line = 'stroke="#8ffcf9" stroke-width="1.5" fill="none"'
     dim = 'stroke="rgba(255,255,255,.38)" stroke-width="1.2" fill="none" stroke-dasharray="5 6"'
+    seam_a, seam_b = at(CX, -8), at(CX, 106)
+    ax = (-math.sin(BOLT), math.cos(BOLT))
+    bolt_a, bolt_b = at(CX - ax[0] * 14, CY - ax[1] * 14), at(CX + ax[0] * 64, CY + ax[1] * 64)
+    disc_c = at(DISC[0], DISC[1])
     body = (
-        '<path d="%s" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>' % d(STAR, ox, oy, sc)
-        + '<path d="%s" fill="%s" fill-opacity=".5"/><path d="%s" fill="%s" fill-opacity=".42"/>'
-        % (d(film, ox, oy, sc), MAGENTA, d(other, ox, oy, sc), CYAN)
-        + '<path d="M%.1f %.1fL%.1f %.1f" %s/>' % (e1[0], e1[1] - 0, e2[0], e2[1], dim)
-        + '<path d="M%.1f %.1fL%.1f %.1f" %s/>' % (*a, *b, line)
-        + '<path d="M%.1f %.1fL%.1f %.1f" %s/>' % (*foot, *vtop, dim)
-        + '<path d="M%.1f %.1fA%d %d 0 0 1 %.1f %.1f" %s/>' % (foot[0], foot[1] - r, r, r, *arc_end, line)
-        + '<text x="%.1f" y="%.1f" fill="#8ffcf9" font-family="Satoshi,system-ui,sans-serif" font-weight="700" font-size="22">18\u00b0</text>'
-        % (foot[0] + 30, foot[1] - r + 26)
+        '<circle cx="%.1f" cy="%.1f" r="%.1f" %s/>' % (*disc_c, DISC[2] * sc, dim)
+        + '<path d="%s" fill="%s" fill-opacity=".3"/>' % (disc_d(ox, oy, sc), VIOLET)
+        + '<path d="%s" fill="%s" fill-opacity=".62"/><path d="%s" fill="%s" fill-opacity=".55"/><path d="%s" fill="%s" fill-opacity=".5"/>'
+        % (d(clear, ox, oy, sc), WHITE, d(wrap, ox, oy, sc), MAGENTA, d(tint, ox, oy, sc), CYAN)
+        + '<path d="%s" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>' % d(STAR, ox, oy, sc)
+        + '<path d="M%.1f %.1fL%.1f %.1f" %s/>' % (*seam_a, *seam_b, line)
+        + '<path d="M%.1f %.1fL%.1f %.1f" %s/>' % (*bolt_a, *bolt_b, line)
     )
-    return svg(420, 450, body, None, "How the star is cut")
+    return svg(420, 450, body, None, "How the star is built")
 
 
 def pngs():
