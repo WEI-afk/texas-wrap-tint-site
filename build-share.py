@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Build the shareable copy of the page into ./share/.
 
-The hosted page may not load remote images or remote font stylesheets, so this
-script takes the files downloaded into ./share-src/, shrinks them into
-./share/img and ./share/font, and writes ./share/index.html with every remote
-address swapped for a local one. It also adds the fixed "design preview" strip
-and turns the quote form into a notice, because a hosted preview cannot send.
+The hosted page may not load remote font stylesheets, so this script copies the
+font files from ./share-src/font and the drawn pictures from ./img into ./share,
+and writes ./share/index.html with the font stylesheet swapped for a local one.
+It also adds the fixed "design preview" strip and turns the quote form into a
+notice, because a hosted preview cannot send.
 
 Run from the project folder:  python3 -I build-share.py
 Add --html-only to rebuild only index.html after editing ../index.html.
 """
+import glob
 import os
 import re
 import shutil
@@ -18,36 +19,6 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "share-src")
 OUT = os.path.join(HERE, "share")
-REMOTE = "https://rodeowerkz.com/wp-content/uploads/"
-
-# remote path -> (local name, kind)
-#   photo : opaque picture, resized to `w` wide, lossy WebP
-#   alpha : picture with transparency, resized to `w` wide, lossy WebP with alpha
-#   layer : flat film shape, resized to `w` wide, lossless WebP (only its outline matters)
-ASSETS = {
-    "2026/05/DSC05379-1.jpg": ("hero.webp", "photo", 2000),
-    "2026/10/DSC02310-2.jpg": ("amg.webp", "photo", 1600),
-    "2026/11/DSC02195-1.jpg": ("green-911.webp", "photo", 1600),
-    "2026/07/DSC00681_1MB.jpg": ("white-911.webp", "photo", 1100),
-    "2025/09/a0ab65_f0ddb4884fe44116826cee6fbd165a85mv2-1.webp": ("ram.webp", "photo", 1100),
-    "2025/09/1-8-1.webp": ("martini.webp", "photo", 1000),
-    "2025/09/2-10-1.webp": ("bentley.webp", "photo", 1000),
-    "2025/09/2023-02-22.webp": ("orange.webp", "photo", 680),
-    "2025/09/Untitled-1-scaled.jpg": ("ppf.webp", "photo", 1400),
-    "2025/10/Color-PPF-2.jpg": ("color-ppf.webp", "photo", 800),
-    "2025/09/Full-Wrap-1.jpg": ("fleet.webp", "photo", 1000),
-    "2025/10/Supreme-Package-Cover.jpg": ("tint.webp", "photo", 1000),
-    "2025/09/Car-Base.png": ("car.webp", "alpha", 1600),
-    "2025/09/Front-Bumper.png": ("l-bumper.webp", "layer", 1600),
-    "2025/09/Hood.png": ("l-hood.webp", "layer", 1600),
-    "2025/09/Front-Left-Panel.png": ("l-fender-far.webp", "layer", 1600),
-    "2025/09/Front-Right-Side-Panel.png": ("l-fender-near.webp", "layer", 1600),
-    "2025/09/Mirrors.png": ("l-mirrors.webp", "layer", 1600),
-    "2025/09/Top-Roof.png": ("l-roof.webp", "layer", 1600),
-    "2025/09/Doors.png": ("l-doors.webp", "layer", 1600),
-    "2025/09/Bottom-Car-Panel.png": ("l-rear.webp", "layer", 1600),
-    "2025/09/Rear-Bumper.png": ("l-rear-bumper.webp", "layer", 1600),
-}
 
 FONT_CSS = "".join(
     "@font-face{font-family:Satoshi;src:url(font/satoshi-%d.woff2) format('woff2');font-weight:%d;font-style:normal;font-display:swap}\n" % (w, w)
@@ -68,7 +39,7 @@ body{padding-bottom:32px}
 
 STRIP_HTML = (
     '<div class="pvbar" role="note"><span>Design preview · not an official website'
-    '<span class="w"> · photos and contact details from <a href="https://rodeowerkz.com/">rodeowerkz.com</a></span></span></div>\n'
+    '<span class="w"> · pictures, reviews and contact details are placeholders</span></span></div>\n'
 )
 
 # the logo files the page uses, copied as they are from ./brand/
@@ -83,23 +54,14 @@ SEARCH = (
 
 
 def build_images():
-    from PIL import Image
-
-    os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+    out = os.path.join(OUT, "img")
+    if os.path.isdir(out):
+        shutil.rmtree(out)
+    os.makedirs(out)
     os.makedirs(os.path.join(OUT, "font"), exist_ok=True)
-    for remote, (name, kind, width) in ASSETS.items():
-        src = os.path.join(SRC, "img", os.path.basename(remote))
-        dst = os.path.join(OUT, "img", name)
-        im = Image.open(src)
-        if im.width > width:
-            im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-        if kind == "photo":
-            im.convert("RGB").save(dst, "WEBP", quality=80, method=6)
-        elif kind == "alpha":
-            im.convert("RGBA").save(dst, "WEBP", quality=86, method=6)
-        elif kind == "layer":
-            im.convert("RGBA").save(dst, "WEBP", lossless=True, method=6)
-        print("%-22s %5d x %-5d %6.0f KB" % (name, im.width, im.height, os.path.getsize(dst) / 1024))
+    for src in sorted(glob.glob(os.path.join(HERE, "img", "*.svg"))):
+        shutil.copyfile(src, os.path.join(out, os.path.basename(src)))
+        print("%-24s %6.1f KB" % (os.path.basename(src), os.path.getsize(src) / 1024))
     for w in (400, 500, 700):
         shutil.copyfile(os.path.join(SRC, "font", "satoshi-%d.woff2" % w), os.path.join(OUT, "font", "satoshi-%d.woff2" % w))
 
@@ -114,9 +76,7 @@ def build_brand():
 def build_html():
     s = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
 
-    # local pictures
-    for remote, (name, _kind, _w) in ASSETS.items():
-        s = s.replace(REMOTE + remote, "img/" + name)
+    # every picture must be local
     left = sorted(set(re.findall(r'(?:src|href)="(https?://[^"]+\.(?:png|jpe?g|webp|svg|gif|woff2?))"', s)))
     if left:
         sys.exit("remote files still referenced: %s" % left)
@@ -137,14 +97,12 @@ def build_html():
     assert n == 1
 
     # the quote form cannot send from a hosted preview: show how to reach the shop instead
-    s, n = re.subn(r' action="mailto:info@rodeowerkz\.com" method="post" enctype="text/plain"', "", s)
+    s, n = re.subn(r' action="mailto:[^"]+" method="post" enctype="text/plain"', "", s)
     assert n == 1, "form tag changed"
     s, n = re.subn(
         r'<p class="alt">.*?</p>',
-        '<p class="sent" id="sent" role="status" hidden>This is a design preview, so nothing was sent. To get a quote, call '
-        "<b>(945) 251-8681</b>, write to <b>info@rodeowerkz.com</b>, or use the "
-        '<a href="https://rodeowerkz.com/request-a-quote-form/" style="text-decoration:underline">online quote form</a>.</p>\n'
-        '      <p class="alt">Design preview: this form does not send. Phone (945) 251-8681 · info@rodeowerkz.com</p>',
+        '<p class="sent" id="sent" role="status" hidden>This is a design preview, so nothing was sent.</p>\n'
+        '      <p class="alt">Design preview: this form does not send.</p>',
         s,
         count=1,
         flags=re.S,
