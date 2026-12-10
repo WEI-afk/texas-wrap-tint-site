@@ -289,6 +289,7 @@ def svg(w, h, body, bg=None, title="Texas Wrap &amp; Tint"):
 
 
 TAG_CAP, TAG_GAP = 26, 18
+WORDS = 0.74                                    # size of the words beside the star in the horizontal logo
 
 
 def words(dx, dy, s, fill, tag_fill=None):
@@ -302,11 +303,12 @@ def words(dx, dy, s, fill, tag_fill=None):
 def horizontal(mode="color", bg=None):
     tw, _ = texas()
     th = 100 + TAG_GAP + TAG_CAP
-    ms = th / 90.45                              # the star stands exactly as tall as the words
-    gap = 30
-    W, H = 95.1 * ms + gap + tw, th
+    ms = th / 90.45                              # the star is the full height of the logo
+    ws = WORDS                                   # the words sit smaller beside it, centred on its height
+    gap = 26
+    W, H = 95.1 * ms + gap + tw * ws, th
     ink = INK if mode in ("color-light", "black") else WHITE
-    body = mark(-2.45 * ms, -4.775 * ms, ms, mode) + words(95.1 * ms + gap, 0, 1, ink)
+    body = mark(-2.45 * ms, -4.775 * ms, ms, mode) + words(95.1 * ms + gap, (th - th * ws) / 2, ws, ink)
     return svg(W, H, body, bg)
 
 
